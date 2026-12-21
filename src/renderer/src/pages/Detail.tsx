@@ -470,6 +470,16 @@ function EpisodeGrid({
             </button>
           )
         })}
+        {/* Total non annoncé par AniList : la grille ne fait qu'estimer, une case de plus rappelle qu'il peut y en avoir d'autres. */}
+        {detail.episodes == null && (
+          <span
+            title={t("D'autres épisodes sont peut-être prévus : le total n'est pas encore annoncé")}
+            className="grid h-[38px] w-[42px] place-items-center rounded-[10px] border border-dashed text-[0.75rem] font-semibold text-faint"
+            style={{ borderColor: 'var(--line-2)' }}
+          >
+            ?
+          </span>
+        )}
       </div>
     </div>
   )
@@ -1123,7 +1133,7 @@ export default function DetailPage({ id }: { id: number }): React.JSX.Element {
                 >
                   {seenCount}
                 </motion.span>
-                <span className="text-[0.9rem] text-faint"> / {planned ?? '?'}</span>
+                <span className="text-[0.9rem] text-faint"> / {planned ? `${planned}${total ? '' : '?'}` : '?'}</span>
               </p>
               {upToDate && (
                 <span

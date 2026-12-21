@@ -1238,6 +1238,7 @@
 "{v0} épisode{v1} hors intrigue masqué{v2}":["{v0} non-story episode{v1} hidden","{v0} episodio{v1} fuera de la trama oculto{v2}","本編外のエピソード {v0}話を非表示","{v0} Folge(n) außerhalb der Handlung ausgeblendet"],
 "Clic pour cocher · Maj+clic jusque-là · Clic droit pour éditer{v0}":["Click to check · Shift+click up to there · Right-click to edit{v0}","Clic para marcar · Mayús+clic hasta ahí · Clic derecho para editar{v0}","クリックでチェック · Shift+クリックでそこまで · 右クリックで編集{v0}","Klicken zum Abhaken · Umschalt+Klick bis dahin · Rechtsklick zum Bearbeiten{v0}"],
 " · ▶ pour regarder":[" · ▶ to watch"," · ▶ para ver"," · ▶ で再生"," · ▶ zum Ansehen"],
+"D'autres épisodes sont peut-être prévus : le total n'est pas encore annoncé":["More episodes may be planned: the total has not been announced yet","Puede que haya más episodios: el total aún no está anunciado","ほかにもエピソードが予定されている可能性があります：総数はまだ発表されていません","Weitere Folgen sind womöglich geplant: Die Gesamtzahl ist noch nicht bekannt"],
 "EP {number} — {title}":["EP {number} — {title}","EP {number} — {title}","第{number}話 — {title}","Folge {number} – {title}"],
 "Épisode {number}":["Episode {number}","Episodio {number}","第{number}話","Folge {number}"],
 " · pas encore diffusé — clic pour décocher":[" · not aired yet — click to uncheck"," · aún no emitido: clic para desmarcar"," · 未放送 — クリックでチェックを外す"," · noch nicht ausgestrahlt – klicken zum Entfernen"],
