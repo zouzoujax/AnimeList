@@ -9,6 +9,12 @@ Un titre de niveau deux par version, puis des rubriques `### Ajouts`,
 changement, écrite pour quelqu'un qui utilise l'app, pas pour quelqu'un qui lit
 le code.
 
+## 0.13.9 — 21 décembre 2026
+
+### Corrections
+
+- La fiche d’une série dont AniList n’annonce pas encore le total dit « / 12? » au lieu de « / 12 », et la grille d’épisodes ajoute une case « ? » pointillée : il peut y en avoir d’autres
+
 ## 0.13.8 — 21 décembre 2026
 
 ### Corrections
