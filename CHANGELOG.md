@@ -9,6 +9,12 @@ Un titre de niveau deux par version, puis des rubriques `### Ajouts`,
 changement, écrite pour quelqu'un qui utilise l'app, pas pour quelqu'un qui lit
 le code.
 
+## 0.13.8 — 21 décembre 2026
+
+### Corrections
+
+- Anime-Sama a changé d’adresse et l’app suit : les épisodes s’ouvrent de nouveau sur anime-sama.tv, au lieu de tomber sur une page de transfert. Les séries déjà retrouvées passent toutes seules à la nouvelle adresse, sans nouvelle recherche
+
 ## 0.13.7 — 6 novembre 2026
 
 ### Ajouts
