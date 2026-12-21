@@ -46,7 +46,7 @@ describe('pickLang', () => {
 })
 
 describe('langUrl', () => {
-  const base = 'https://anime-sama.to/catalogue/jujutsu-kaisen/saison1/'
+  const base = 'https://anime-sama.tv/catalogue/jujutsu-kaisen/saison1/'
 
   it('bascule d’une langue à l’autre', () => {
     expect(langUrl(`${base}vostfr/`, 'vf')).toBe(`${base}vf/`)
@@ -59,14 +59,14 @@ describe('langUrl', () => {
 
   // Le hub d'une série n'a pas de langue : il n'y a rien à basculer.
   it('laisse intacte une adresse sans langue', () => {
-    const hub = 'https://anime-sama.to/catalogue/jujutsu-kaisen/'
+    const hub = 'https://anime-sama.tv/catalogue/jujutsu-kaisen/'
     expect(langUrl(hub, 'vf')).toBe(hub)
     expect(langUrl(`${base}vostfr`, 'vf')).toBe(`${base}vostfr`)
   })
 
   // « vf » apparaît dans bien des titres : seul le dernier segment compte.
   it('ne touche pas au reste du chemin', () => {
-    const piege = 'https://anime-sama.to/catalogue/vf-story/saison1/vostfr/'
-    expect(langUrl(piege, 'vf')).toBe('https://anime-sama.to/catalogue/vf-story/saison1/vf/')
+    const piege = 'https://anime-sama.tv/catalogue/vf-story/saison1/vostfr/'
+    expect(langUrl(piege, 'vf')).toBe('https://anime-sama.tv/catalogue/vf-story/saison1/vf/')
   })
 })

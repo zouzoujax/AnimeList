@@ -1,3 +1,5 @@
+import { AS_ORIGIN } from './as-origin'
+
 /**
  * Hand-checked streaming URLs for the titles no algorithm can reach: entries the
  * site indexes under an unrelated name, spin-offs it files under the main
@@ -22,16 +24,16 @@ export const WATCH_OVERRIDES: Record<number, WatchOverride> = {
   21093: { animeSama: null }, // Monster Musume no Iru Nichijou
 
   // Indexed under a name the title can't produce
-  21355: { animeSama: 'https://anime-sama.to/catalogue/re-zero/' },
+  21355: { animeSama: `${AS_ORIGIN}/catalogue/re-zero/` },
   116741: {
     // The Slime Diaries — both sites file it under the parent franchise
-    animeSama: 'https://anime-sama.to/catalogue/tensei-shitara-slime-datta-ken/',
+    animeSama: `${AS_ORIGIN}/catalogue/tensei-shitara-slime-datta-ken/`,
     franime: 'https://franime.fr/anime/that-time-i-got-reincarnated-as-a-slime'
   },
   153332: {
     // Tensei Kizoku — Anime-Sama uses an English name of its own, and FrAnime's
     // own URL has a typo ("servings"), so neither can be derived.
-    animeSama: 'https://anime-sama.to/catalogue/noble-new-world-adventures/',
+    animeSama: `${AS_ORIGIN}/catalogue/noble-new-world-adventures/`,
     franime: 'https://franime.fr/anime/the-aristocrats-otherworldly-adventure-servings-gods-who-go-too-far'
   }
 }

@@ -75,7 +75,7 @@ export const isAnimeSamaCheck = (): boolean => process.argv.includes('--check-an
 const out = (line: string): void => void process.stdout.write(`${line}\n`)
 
 const path = (url: string): string =>
-  url.replace(/^https:\/\/anime-sama\.to\/catalogue\//, '').replace(/(?:vostfr|vf)\/$/, '')
+  url.replace(/^https:\/\/anime-sama\.[a-z]+\/catalogue\//, '').replace(/(?:vostfr|vf)\/$/, '')
 
 export async function runAnimeSamaCheck(): Promise<number> {
   const site = await siteCheck()

@@ -24,6 +24,7 @@ import { join } from 'node:path'
 import type { Entry } from '@shared/as-sections'
 import { parsePlayers, type PlayerChoice } from '@shared/as-players'
 import { menuCheck, ORIGIN } from './animesama'
+import { rehostAnimeSama } from '@shared/as-origin'
 import { t } from '@shared/i18n'
 import {
   autostart,
@@ -170,6 +171,8 @@ export async function openAnimeSamaEpisode(
   entry: Entry | null = null,
   animeId: number | null = null
 ): Promise<boolean> {
+  // Un lien gardé sous l'ancien domaine d'Anime-Sama s'ouvre sur le nouveau.
+  url = rehostAnimeSama(url)
   // Une seule origine acceptée : cette fenêtre n'est pas un navigateur à tout
   // faire, et une URL venue d'ailleurs n'a rien à y faire.
   if (!url.startsWith(`${ORIGIN}/`)) return false

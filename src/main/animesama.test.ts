@@ -28,18 +28,18 @@ describe('languagesIn', () => {
 
 describe('slugOf', () => {
   it('lit le slug d’une saison, d’une section et de la page de la série', () => {
-    expect(slugOf('https://anime-sama.to/catalogue/naruto/saison1/vostfr/')).toBe('naruto')
-    expect(slugOf('https://anime-sama.to/catalogue/kaiju-n8/oav/vostfr/')).toBe('kaiju-n8')
-    expect(slugOf('https://anime-sama.to/catalogue/re-zero/')).toBe('re-zero')
+    expect(slugOf('https://anime-sama.tv/catalogue/naruto/saison1/vostfr/')).toBe('naruto')
+    expect(slugOf('https://anime-sama.tv/catalogue/kaiju-n8/oav/vostfr/')).toBe('kaiju-n8')
+    expect(slugOf('https://anime-sama.tv/catalogue/re-zero/')).toBe('re-zero')
   })
 
   it('ne lit rien dans une recherche', () => {
-    expect(slugOf('https://anime-sama.to/catalogue/?search=Naruto')).toBeNull()
+    expect(slugOf('https://anime-sama.tv/catalogue/?search=Naruto')).toBeNull()
   })
 })
 
 describe('searchUrl', () => {
   it('escapes the term', () => {
-    expect(searchUrl('Kaiju No. 8')).toBe('https://anime-sama.to/catalogue/?search=Kaiju%20No.%208')
+    expect(searchUrl('Kaiju No. 8')).toBe('https://anime-sama.tv/catalogue/?search=Kaiju%20No.%208')
   })
 })

@@ -21,6 +21,7 @@ import { join } from 'node:path'
 import { baseAndSeason, compact, searchTitles, searchVariants, similarity } from '@shared/titles'
 import { overrideFor } from '@shared/watch-overrides'
 import { judgeMenu, type Expected, type MenuVerdict } from '@shared/as-menu'
+import { AS_ORIGIN, rehostAnimeSama } from '@shared/as-origin'
 
 /**
  * Anime-Sama slugs cannot be derived from a title — "Kaiju No. 8" lives at
@@ -29,7 +30,7 @@ import { judgeMenu, type Expected, type MenuVerdict } from '@shared/as-menu'
  * link. Anything unresolved degrades to the search page, which always works.
  */
 
-export const ORIGIN = 'https://anime-sama.to'
+export const ORIGIN = AS_ORIGIN
 const TTL = 30 * 24 * 3600_000
 const MIN_SIMILARITY = 0.62
 
@@ -132,7 +133,9 @@ export function initAnimeSama(): void {
       return []
     }
   }
-  cache = new Map(read<[number, Row]>(file))
+  // Les réponses gardées sous un ancien domaine passent au nouveau : la
+  // résolution reste bonne, seule l'adresse du site a changé.
+  cache = new Map(read<[number, Row]>(file).map(([id, row]) => [id, { ...row, url: rehostAnimeSama(row.url) }]))
   menus = new Map(read<[string, { count: number; at: number }]>(menusFile))
 }
 
@@ -307,7 +310,7 @@ export function languagesIn(body: string): Lang[] {
 /** Catalogue links appear in the search page markup as /catalogue/<slug>/. */
 function slugsIn(html: string): string[] {
   const found = new Set<string>()
-  for (const m of html.matchAll(/href="(?:https?:\/\/anime-sama\.to)?\/catalogue\/([a-z0-9-]+)\/?"/gi)) {
+  for (const m of html.matchAll(/href="(?:https?:\/\/(?:www\.)?anime-sama\.[a-z]+)?\/catalogue\/([a-z0-9-]+)\/?"/gi)) {
     found.add(m[1])
   }
   return [...found]

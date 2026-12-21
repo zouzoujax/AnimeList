@@ -2,6 +2,7 @@ import type { Lang } from '@shared/langs'
 import type { Media, MediaDetail } from '@shared/types'
 import { baseAndSeason, compact, searchTitles as sharedSearchTitles, searchVariants, siteSlug } from '@shared/titles'
 import { overrideFor } from '@shared/watch-overrides'
+import { AS_ORIGIN } from '@shared/as-origin'
 import { premiereLabel } from '@/lib/format'
 import { t } from '@shared/i18n'
 
@@ -83,7 +84,7 @@ function toFrenchCrunchyroll(url: string): string {
 }
 
 const CRUNCHYROLL_SEARCH = 'https://www.crunchyroll.com/fr/search?q='
-const ANIME_SAMA_SEARCH = 'https://anime-sama.to/catalogue/?search='
+const ANIME_SAMA_SEARCH = `${AS_ORIGIN}/catalogue/?search=`
 // Cloudflare answers 403 to every automated request on these two, so neither the
 // slug nor the search parameter could be confirmed against the live sites. They
 // are the only places to change if either ever drifts.
